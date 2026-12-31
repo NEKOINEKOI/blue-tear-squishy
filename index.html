@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>蓝色眼泪 · 黑夜脆皮捏捏</title>
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; background: #04050a; overflow: hidden;
+    -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none;
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; color: #cfe6f5; }
+  #gl { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+
+  #title { position: fixed; left: 0; right: 0; top: calc(env(safe-area-inset-top, 0px) + 14px);
+    text-align: center; pointer-events: none; }
+  #title b { display: block; font-size: 15px; letter-spacing: .16em; font-weight: 600;
+    color: #9fe9ff; text-shadow: 0 0 14px rgba(48,196,255,.55); }
+  #title span { display: block; margin-top: 5px; font-size: 11px; letter-spacing: .1em; color: #4d6b7d; }
+
+  #hint { position: fixed; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom, 0px) + 84px);
+    text-align: center; font-size: 12.5px; letter-spacing: .08em; color: #7fb6cf;
+    text-shadow: 0 0 10px rgba(40,150,200,.4); pointer-events: none; transition: opacity .6s; }
+  #count { position: fixed; right: 14px; top: calc(env(safe-area-inset-top, 0px) + 12px);
+    font-size: 11px; letter-spacing: .08em; color: #40606f; pointer-events: none; }
+
+  #bar { position: fixed; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom, 0px) + 14px);
+    display: flex; justify-content: center; gap: 10px; }
+  #bar button { appearance: none; -webkit-appearance: none; border: 1px solid rgba(120,200,235,.22);
+    background: rgba(14,26,36,.62); color: #a9d8ec; font-size: 12.5px; letter-spacing: .06em;
+    padding: 9px 15px; border-radius: 20px; }
+  #bar button:active { background: rgba(40,90,120,.7); }
+  #bar button.off { color: #4a626e; border-color: rgba(120,200,235,.1); }
+
+  #err { position: fixed; left: 12px; right: 12px; bottom: 96px; display: none;
+    font: 11px/1.6 monospace; white-space: pre-wrap; color: #ff9ba6;
+    background: rgba(40,6,12,.86); border: 1px solid rgba(255,120,140,.3); border-radius: 8px; padding: 10px; }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="title"><b>蓝色眼泪</b><span>浅蓝水里泡着星星月亮 · 点到就啪</span></div>
+<div id="count"></div>
+<div id="hint">点到星星月亮 = 啪 · 捏爆一颗亮一片 · 双击复位</div>
+<div id="bar">
+  <button id="btn-reset">复位</button>
+  <button id="btn-bloom">辉光</button>
+  <button id="btn-sound">声音</button>
+</div>
+<div id="err"></div>
+<script src="sounds.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

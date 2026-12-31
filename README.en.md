@@ -6,6 +6,8 @@
 
 A bag of blue-tear squishy toys in a dark scene. Pale blue water holds a bunch of star- and moon-shaped white crispy pieces. Tap one and it bursts on the spot: a crisp crack, the body shatters into drifting fragments, and the water around the burst point lights up, then quickly dims back to a faint residual glow with fine sparkles.
 
+**Play online:** <https://nekoinekoi.github.io/blue-tear-squishy/>
+
 Each burst raises the bag's base brightness a little; the more you burst, the brighter the bag, slowly fading over time. Press and drag on empty water and you hear a muffled water sound while the glow smears slightly under your finger.
 
 ## How to play

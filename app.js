@@ -33264,15 +33264,20 @@ void main() {
     rtD = new WebGLRenderTarget(SW2, SH2, opt);
     spkUni.uScale.value = Math.min(w, h) * DPR;
   }
-  var sfx = function() {
+  var sfx = /* @__PURE__ */ function() {
     let ctx = null, master = null, buf = null, sq = null, on = true;
-    const SND = typeof window !== "undefined" ? window.NIE_SOUNDS : null;
     const bufs = {};
+    let samplesQueued = false;
+    function snd() {
+      return typeof window !== "undefined" && window.NIE_SOUNDS || null;
+    }
     function loadSamples() {
-      if (!SND || !ctx) return;
-      for (const n in SND.meta) {
+      const S = snd();
+      if (!S || !ctx || samplesQueued) return;
+      samplesQueued = true;
+      for (const n in S.meta) {
         try {
-          SND.load(n).then((ab) => {
+          S.load(n).then((ab) => {
             if (!ctx) return;
             ctx.decodeAudioData(ab).then((b) => {
               bufs[n] = b;
@@ -33287,7 +33292,9 @@ void main() {
     function grain(name, vol, maxDur, delay, pitch, glide) {
       const b = bufs[name];
       if (!b || !on || !ctx) return false;
-      const m = SND.meta[name].on, sg = m[Math.random() * m.length | 0];
+      const S = snd();
+      if (!S) return false;
+      const m = S.meta[name].on, sg = m[Math.random() * m.length | 0];
       const r = pitch || 0.85 + Math.random() * 0.4, d = Math.min(sg[1], maxDur), t = ctx.currentTime + (delay || 0);
       const v = vol / Math.max(0.06, sg[2]);
       const s = ctx.createBufferSource(), g = ctx.createGain();
@@ -33367,6 +33374,7 @@ void main() {
     }
     return {
       unlock: ensure,
+      loadSamples,
       enable(v) {
         on = v;
         if (master) master.gain.value = v ? 0.8 : 0;
@@ -33424,6 +33432,7 @@ void main() {
   var stats = { broken: 0, balls: 0 };
   var clock = 0;
   var ballPlan = 1;
+  var emptyShown = false;
   function layoutBalls(n) {
     if (n === 1) return [[0, -0.1, 0.34, "star"]];
     if (n === 2) return [[-0.26, 0.18, 0.3, "star"], [0.26, -0.28, 0.3, "moon"]];
@@ -33540,7 +33549,9 @@ void main() {
   }
   function resetAll() {
     stats.broken = 0;
+    emptyShown = false;
     rebuild(5);
+    hint.textContent = HINT0;
     hint.style.opacity = "1";
   }
   var bloomOn = true;
@@ -33575,9 +33586,13 @@ void main() {
   }
   var hint = document.getElementById("hint");
   var countEl = document.getElementById("count");
+  var HINT0 = hint.textContent;
+  var activePid = null;
   canvas.addEventListener("pointerdown", function(e) {
     if (e.button === 2) return;
+    if (activePid !== null) return;
     e.preventDefault();
+    activePid = e.pointerId;
     if (canvas.setPointerCapture) {
       try {
         canvas.setPointerCapture(e.pointerId);
@@ -33593,20 +33608,19 @@ void main() {
     hint.style.opacity = "0";
   });
   canvas.addEventListener("pointermove", function(e) {
-    if (hand.down) movePress(e);
+    if (hand.down && e.pointerId === activePid) movePress(e);
   });
-  function endPress() {
+  function endPress(e) {
+    if (e && e.pointerId !== void 0 && activePid !== null && e.pointerId !== activePid) return;
     hand.down = false;
     press.active = false;
+    activePid = null;
     sfx.release();
   }
   canvas.addEventListener("pointerup", endPress);
   canvas.addEventListener("pointercancel", endPress);
   canvas.addEventListener("contextmenu", function(e) {
     e.preventDefault();
-  });
-  canvas.addEventListener("dblclick", function() {
-    resetAll();
   });
   document.getElementById("btn-reset").addEventListener("click", function() {
     resetAll();
@@ -33822,11 +33836,23 @@ void main() {
     renderer.setRenderTarget(null);
     renderer.render(fsScene, orthoCam);
     countEl.textContent = "\u5DF2\u634F\u7206 " + stats.broken + " \u9897";
+    if (!emptyShown && balls.length > 0 && stats.broken >= balls.length) {
+      emptyShown = true;
+      hint.textContent = "\u888B\u7A7A\u4E86 \xB7 \u70B9\u590D\u4F4D\u518D\u6765\u4E00\u888B";
+      hint.style.opacity = "1";
+    }
     rafId = requestAnimationFrame(frame);
   }
   resize();
   rebuild(5);
   rafId = requestAnimationFrame(frame);
+  (function() {
+    const el = document.getElementById("loading");
+    if (el) el.remove();
+  })();
+  window.addEventListener("load", function() {
+    sfx.loadSamples();
+  });
   window.__blue = {
     THREE: three_module_exports,
     renderer,

@@ -4,11 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>蓝色眼泪 · 黑夜脆皮捏捏</title>
+<meta name="description" content="黑夜场景里的发光脆皮捏捏：透明袋里泡着星星和月亮，点到就啪地炸开，碎片漂在慢慢亮起来的浅蓝水里。手机浏览器打开即玩，无需安装。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="蓝色眼泪 · 黑夜脆皮捏捏">
+<meta property="og:description" content="透明袋里泡着星星月亮，点到就啪地炸开，每爆一颗水就亮一分。手机打开即玩。">
+<meta property="og:url" content="https://nekoinekoi.github.io/blue-tear-squishy/">
+<meta property="og:image" content="https://nekoinekoi.github.io/blue-tear-squishy/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="蓝色眼泪 · 黑夜脆皮捏捏">
+<meta name="twitter:description" content="透明袋里泡着星星月亮，点到就啪地炸开，每爆一颗水就亮一分。手机打开即玩。">
+<meta name="twitter:image" content="https://nekoinekoi.github.io/blue-tear-squishy/og.png">
+<meta name="theme-color" content="#04050a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2304050a'/%3E%3Cpath d='M16 5l2.6 7.4L26 15l-7.4 2.6L16 25l-2.6-7.4L6 15l7.4-2.6z' fill='%236fd8ff'/%3E%3C/svg%3E">
 <style>
   html, body { margin: 0; padding: 0; height: 100%; background: #04050a; overflow: hidden;
     -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none;
     font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; color: #cfe6f5; }
   #gl { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+
+  #loading { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: 12px; z-index: 10; background: #04050a; }
+  #loading i { width: 26px; height: 26px; border-radius: 50%; display: block;
+    border: 2px solid rgba(111,216,255,.18); border-top-color: rgba(111,216,255,.75);
+    animation: ldspin 1s linear infinite; }
+  #loading span { font-size: 12.5px; letter-spacing: .14em; color: #5d8ba3; }
+  @keyframes ldspin { to { transform: rotate(360deg); } }
 
   #title { position: fixed; left: 0; right: 0; top: calc(env(safe-area-inset-top, 0px) + 14px);
     text-align: center; pointer-events: none; }
@@ -37,16 +57,17 @@
 </head>
 <body>
 <canvas id="gl"></canvas>
+<div id="loading"><i></i><span>装袋中</span></div>
 <div id="title"><b>蓝色眼泪</b><span>浅蓝水里泡着星星月亮 · 点到就啪</span></div>
 <div id="count"></div>
-<div id="hint">点到星星月亮 = 啪 · 捏爆一颗亮一片 · 双击复位</div>
+<div id="hint">点到星星月亮 = 啪 · 捏爆一颗亮一片</div>
 <div id="bar">
   <button id="btn-reset">复位</button>
   <button id="btn-bloom">辉光</button>
   <button id="btn-sound">声音</button>
 </div>
 <div id="err"></div>
-<script src="sounds.js"></script>
-<script src="app.js"></script>
+<script async src="sounds.js"></script>
+<script defer src="app.js"></script>
 </body>
 </html>
